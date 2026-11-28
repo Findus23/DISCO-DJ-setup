@@ -1380,7 +1380,7 @@ requires-dist = [
     { name = "jax-healpy", marker = "extra == 'healpix'", specifier = ">=0.8.2" },
     { name = "jaxopt", marker = "extra == 'inference-optimization'", specifier = ">=0.8.5" },
     { name = "jaxtyping", specifier = ">=0.3.3" },
-    { name = "jztree", marker = "extra == 'cuda-tree'", git = "https://github.com/jstuecker/jztree.git" },
+    { name = "jztree", marker = "extra == 'cuda-tree'", git = "https://github.com/Findus23/jztree.git?branch=fof-velocity-dispersion" },
     { name = "matplotlib", specifier = ">=3.10.3" },
     { name = "mpi4py", specifier = ">=4.1.0" },
     { name = "mplcursors", marker = "extra == 'analysis'", specifier = ">=0.7.1" },
@@ -2394,8 +2394,8 @@ wheels = [
 
 [[package]]
 name = "jztree"
-version = "1.1.1.dev3+gfb9cc3903"
-source = { git = "https://github.com/jstuecker/jztree.git#fb9cc39034160fad28fe98e485e070559a3f2feb" }
+version = "1.1.1.dev4+g72ecbe5f0"
+source = { git = "https://github.com/Findus23/jztree.git?branch=fof-velocity-dispersion#72ecbe5f0048f2e28211963f69ca1347b04636ce" }
 dependencies = [
     { name = "jax" },
     { name = "numpy" },

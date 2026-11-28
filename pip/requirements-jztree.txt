@@ -55,7 +55,7 @@ jaxtyping==0.3.11
     # via discodj-simulation-setup
 jmespath==1.1.0
     # via asdf
-jztree @ git+https://github.com/jstuecker/jztree.git@fb9cc39034160fad28fe98e485e070559a3f2feb
+jztree @ git+https://github.com/Findus23/jztree.git@72ecbe5f0048f2e28211963f69ca1347b04636ce
     # via discodj-simulation-setup
 kiwisolver==1.5.1
     # via matplotlib
