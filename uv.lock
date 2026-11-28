@@ -2394,8 +2394,8 @@ wheels = [
 
 [[package]]
 name = "jztree"
-version = "1.1.1.dev2+g39eea8ec2"
-source = { git = "https://github.com/jstuecker/jztree.git#39eea8ec22f97551476c5196a94115f4c3a49a1a" }
+version = "1.1.1.dev3+gfb9cc3903"
+source = { git = "https://github.com/jstuecker/jztree.git#fb9cc39034160fad28fe98e485e070559a3f2feb" }
 dependencies = [
     { name = "jax" },
     { name = "numpy" },
