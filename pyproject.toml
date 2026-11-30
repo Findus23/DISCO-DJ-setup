@@ -165,7 +165,7 @@ config-settings-package = { discodj = { build-dir = "build/{wheel_tag}" } }
 jax-array-info = { git = "https://github.com/Findus23/jax-array-info.git" }
 discodj = { path = "../", editable = true }
 discodj-analysis = { path = "../analysis", editable = true }  # symlink to simulation_data/analysis
-jztree = { git = "https://github.com/Findus23/jztree.git", branch = "fof-velocity-dispersion" }
+jztree = { git = "https://github.com/jstuecker/jztree.git"}
 pytest-jax-bench = { git = "https://github.com/jstuecker/pytest-jax-bench.git" }
 jax-ffi-gen = { git = "https://github.com/jstuecker/jax_ffi_gen.git" }
 discoeb = { git = "https://github.com/ohahn/DISCO-EB.git" }
