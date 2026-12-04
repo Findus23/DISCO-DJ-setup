@@ -5,7 +5,9 @@ asdf==6.0.0
 asdf-standard==1.5.0
     # via asdf
 astropy==8.0.2
-    # via discodj-simulation-setup
+    # via
+    #   discodj-simulation-setup
+    #   healpy
 astropy-iers-data==0.2026.11.9.0.35.9
     # via astropy
 attrs==26.1.0
@@ -26,8 +28,6 @@ docstring-parser==0.18.0
     # via
     #   discodj
     #   tyro
-einops==0.8.2
-    # via discodj
 fonttools==4.68.0
     # via matplotlib
 graphviz==0.21
@@ -38,6 +38,8 @@ h5py==3.16.0
     #   hdf5plugin
 hdf5plugin==7.1.0
     # via discodj-simulation-setup
+healpy==1.20.1
+    # via discodj-simulation-setup
 iniconfig==2.3.1
     # via pytest
 jax==0.12.1
@@ -45,17 +47,22 @@ jax==0.12.1
     #   discodj
     #   discodj-simulation-setup
     #   jax-array-info
+    #   jax-healpy
     #   jztree
     #   pytest-jax-bench
 jax-array-info @ git+https://github.com/Findus23/jax-array-info.git@103ba99af71ff41c105a8a934194a5797eb86dae
     # via discodj-simulation-setup
+jax-healpy==0.8.2
+    # via discodj-simulation-setup
 jaxlib==0.12.1
     # via jax
 jaxtyping==0.3.11
-    # via discodj-simulation-setup
+    # via
+    #   discodj-simulation-setup
+    #   jax-healpy
 jmespath==1.1.0
     # via asdf
-jztree @ git+https://github.com/Findus23/jztree.git@72ecbe5f0048f2e28211963f69ca1347b04636ce
+jztree @ git+https://github.com/jstuecker/jztree.git@83f0316cfbfed3b5943bb9f16585442169e5fae2
     # via discodj-simulation-setup
 kiwisolver==1.5.1
     # via matplotlib
@@ -83,7 +90,9 @@ numpy==2.5.4
     #   discodj
     #   discodj-simulation-setup
     #   h5py
+    #   healpy
     #   jax
+    #   jax-healpy
     #   jaxlib
     #   jztree
     #   matplotlib
