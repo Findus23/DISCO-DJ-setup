@@ -22,6 +22,8 @@ dependencies = [
     "scipy>=1.16.0",
     "tqdm>=4.67.1",
     "hdf5plugin>=6.0.0",
+    "jax-healpy>=0.8.2",
+    "healpy>=1.18.1",
 
     # in theory those three are only needed as build-dependencies. But as we use --no-build-isolation, we also need to have them installed before compiling DISCO-DJ
     "nanobind>=3.1.0",
@@ -64,7 +66,6 @@ personal = [
     "bpython>=0.25",
     "pillow>=11.3.0",
     "pyright>=1.1.408",
-    "pytest>=9.0.2",
     "ruff>=0.14.13",
 ]
 pyvista = [
@@ -89,11 +90,7 @@ cuda_13_only = [
 ]
 
 cuda_tree = [
-    "cmake>=4.2.3",
     "jztree",
-    "nanobind>=3.1.0",
-    "scikit-build-core>=0.12.1",
-    "setuptools-scm>=10.0.4",
 ]
 
 inference_optimization=[
@@ -110,10 +107,6 @@ discoeb = [
     "discoeb",
     "optimistix",
     "jax-cosmo",
-]
-healpix = [
-    "jax-healpy>=0.8.2",
-    "healpy>=1.18.1",
 ]
 notebook = [
     "ipykernel>=7.2.0",
@@ -137,19 +130,10 @@ ufalcon = [
 ]
 # the pkdgrav comparison analysis (simulation_data/analysis), which runs in this venv
 analysis = [
-    "discodj_simulation_setup[comparions,healpix,tools]",
-    "discodj-analysis",  # editable, simulation_data/analysis (the `discodj_analysis` extension and `results`)
-    "asdf>=5.3.0",
-    "bfast",
-    "colossus>=1.4.0",
-    "hfof",
-    "mplcursors>=0.7.1",
-    "pylians",
+    "discodj_simulation_setup[comparions,cuda_tree]",
+    "discodj-analysis",
     "ruff>=0.16.0",
     "scipy-stubs>=1.17.1.5",
-    "setproctitle>=1.3.7",
-    "tyro>=1.0.16",
-    "zstandard>=0.25.0",
 ]
 dev = [
     "jax-ffi-gen",
@@ -157,9 +141,9 @@ dev = [
 
 [tool.uv]
 no-build-isolation-package = ["jztree", "discodj", "standalone-scatter-gather"]
-reinstall-package = ["jztree", "discodj"]
+reinstall-package = ["discodj", "discodj-analysis"]
 # Keep native build artifacts for incremental editable reinstalls, separately per Python/platform.
-config-settings-package = { discodj = { build-dir = "build/{wheel_tag}" } }
+config-settings-package = { discodj = { build-dir = "build/{wheel_tag}" }, standalone-scatter-gather = { build-dir = "build/{wheel_tag}" } }
 
 [tool.uv.sources]
 jax-array-info = { git = "https://github.com/Findus23/jax-array-info.git" }
@@ -173,8 +157,5 @@ standalone-scatter-gather = { path = "./standalone_scatter_gather" }
 jax-cosmo = { git = "https://github.com/christopherlovell/jax_cosmo.git" } # use jax-cosmo fork that fixes pkg_resources for discoeb
 classy = { git = "https://github.com/lesgourg/class_public.git" }
 ufalcon = { git = "https://cosmo-gitlab.phys.ethz.ch/cosmo_public/ufalcon-published.git", branch = "jax" }
-bfast = { git = "https://github.com/Findus23/BFast.git", branch = "fork" }
-pylians = { git = "https://github.com/franciscovillaescusa/Pylians3.git" }
-hfof = { git = "https://github.com/pec27/hfof.git" }
 
 

@@ -35,6 +35,20 @@ wheels = [
 ]
 
 [[package]]
+name = "adjusttext"
+version = "1.4.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "matplotlib" },
+    { name = "numpy" },
+    { name = "scipy" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/b5/5c/496e506ad3313664df24a79f801719cadcd62af5999fcb299c9b08ff0d4b/adjusttext-1.4.0.tar.gz", hash = "sha256:1f73860ced8cccce3f85ee6989ca133c2579b67a7453f63dbeb38f39bf123154", size = 15852, upload-time = "2026-06-08T16:48:32.726Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/b8/2c/897bdd17b05724c894a5b831c6b2e9853adcc2d07a70d6246c0cd5cd3912/adjusttext-1.4.0-py3-none-any.whl", hash = "sha256:6febd6484c0d45c39a22f44b2c1f4a8cd01ef58fada565cab4b629c771df79b5", size = 13262, upload-time = "2026-06-08T16:48:31.765Z" },
+]
+
+[[package]]
 name = "alabaster"
 version = "1.0.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1067,7 +1081,6 @@ name = "discodj"
 source = { editable = "../" }
 dependencies = [
     { name = "docstring-parser" },
-    { name = "einops" },
     { name = "jax" },
     { name = "numpy" },
     { name = "pyyaml" },
@@ -1139,7 +1152,6 @@ requires-dist = [
     { name = "discodj", extras = ["dev"], marker = "extra == 'dev-cuda13'" },
     { name = "discoeb", marker = "extra == 'all'", git = "https://github.com/ohahn/DISCO-EB.git" },
     { name = "docstring-parser", specifier = ">=0.16" },
-    { name = "einops" },
     { name = "furo", marker = "extra == 'dev'" },
     { name = "h5py", marker = "extra == 'all'" },
     { name = "hdf5plugin", marker = "extra == 'all'", specifier = ">=6" },
@@ -1189,6 +1201,46 @@ provides-extras = ["all", "all-cuda12", "all-cuda13", "dev", "dev-cuda12", "dev-
 name = "discodj-analysis"
 version = "0.0.0"
 source = { editable = "../analysis" }
+dependencies = [
+    { name = "adjusttext" },
+    { name = "asdf" },
+    { name = "bfast" },
+    { name = "colossus" },
+    { name = "h5py" },
+    { name = "hdf5plugin" },
+    { name = "hfof" },
+    { name = "matplotlib" },
+    { name = "mplcursors" },
+    { name = "numpy" },
+    { name = "pylians" },
+    { name = "pyyaml" },
+    { name = "rich" },
+    { name = "scipy" },
+    { name = "setproctitle" },
+    { name = "tyro" },
+    { name = "zstandard" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "adjusttext", specifier = ">=1.3" },
+    { name = "asdf", specifier = ">=5.3.0" },
+    { name = "bfast", git = "https://github.com/Findus23/BFast.git?branch=fork" },
+    { name = "colossus", specifier = ">=1.4.0" },
+    { name = "h5py" },
+    { name = "hdf5plugin" },
+    { name = "hfof", git = "https://github.com/pec27/hfof.git" },
+    { name = "matplotlib" },
+    { name = "mplcursors", specifier = ">=0.7.1" },
+    { name = "numpy" },
+    { name = "pylians", git = "https://github.com/franciscovillaescusa/Pylians3.git" },
+    { name = "pyyaml" },
+    { name = "rich" },
+    { name = "scipy" },
+    { name = "setproctitle", specifier = ">=1.3.7" },
+    { name = "tyro", specifier = ">=1.0.16" },
+    { name = "zstandard", specifier = ">=0.25.0" },
+]
 
 [[package]]
 name = "discodj-simulation-setup"
@@ -1202,8 +1254,10 @@ dependencies = [
     { name = "discodj" },
     { name = "h5py" },
     { name = "hdf5plugin" },
+    { name = "healpy" },
     { name = "jax" },
     { name = "jax-array-info" },
+    { name = "jax-healpy" },
     { name = "jaxtyping" },
     { name = "matplotlib" },
     { name = "mpi4py" },
@@ -1220,24 +1274,13 @@ dependencies = [
 
 [package.optional-dependencies]
 analysis = [
-    { name = "asdf" },
     { name = "baccoemu" },
-    { name = "bfast" },
     { name = "camb" },
     { name = "classy" },
-    { name = "colossus" },
     { name = "discodj-analysis" },
-    { name = "healpy" },
-    { name = "hfof" },
-    { name = "jax-healpy" },
-    { name = "mplcursors" },
-    { name = "pylians" },
+    { name = "jztree" },
     { name = "ruff" },
     { name = "scipy-stubs" },
-    { name = "setproctitle" },
-    { name = "standalone-scatter-gather" },
-    { name = "tyro" },
-    { name = "zstandard" },
 ]
 auto-docs = [
     { name = "ansi2html" },
@@ -1265,11 +1308,7 @@ cuda-13-only = [
     { name = "nvidia-nvvm" },
 ]
 cuda-tree = [
-    { name = "cmake" },
     { name = "jztree" },
-    { name = "nanobind" },
-    { name = "scikit-build-core" },
-    { name = "setuptools-scm" },
 ]
 cuda13-static-analysis = [
     { name = "nvidia-cuda-cuobjdump" },
@@ -1307,10 +1346,6 @@ gpu-cuda13 = [
 gpu-cuda13-local = [
     { name = "jax", extra = ["cuda13-local"] },
 ]
-healpix = [
-    { name = "healpy" },
-    { name = "jax-healpy" },
-]
 inference-optimization = [
     { name = "blackjax" },
     { name = "corner" },
@@ -1325,7 +1360,6 @@ personal = [
     { name = "bpython" },
     { name = "pillow" },
     { name = "pyright" },
-    { name = "pytest" },
     { name = "ruff" },
 ]
 pyqt = [
@@ -1345,28 +1379,23 @@ ufalcon = [
 requires-dist = [
     { name = "ansi2html", marker = "extra == 'auto-docs'", specifier = ">=1.9.2" },
     { name = "asdf", specifier = ">=4.3.0" },
-    { name = "asdf", marker = "extra == 'analysis'", specifier = ">=5.3.0" },
     { name = "astropy", specifier = ">=7.1.0" },
     { name = "baccoemu", marker = "extra == 'comparions'", specifier = ">=2.3.0" },
     { name = "backports-zstd", marker = "python_full_version < '3.14'" },
-    { name = "bfast", marker = "extra == 'analysis'", git = "https://github.com/Findus23/BFast.git?branch=fork" },
     { name = "blackjax", marker = "extra == 'inference-optimization'", specifier = ">=1.2.5" },
     { name = "bpython", marker = "extra == 'personal'", specifier = ">=0.25" },
     { name = "camb", marker = "extra == 'comparions'", specifier = ">=2.0.5" },
     { name = "classy", marker = "extra == 'comparions'", git = "https://github.com/lesgourg/class_public.git" },
     { name = "cmake", specifier = ">=4.3.0" },
-    { name = "cmake", marker = "extra == 'cuda-tree'", specifier = ">=4.2.3" },
-    { name = "colossus", marker = "extra == 'analysis'", specifier = ">=1.4.0" },
     { name = "corner", marker = "extra == 'inference-optimization'", specifier = ">=2.2.3" },
     { name = "discodj", editable = "../" },
     { name = "discodj", extras = ["dev"], marker = "extra == 'docs'", editable = "../" },
     { name = "discodj-analysis", marker = "extra == 'analysis'", editable = "../analysis" },
-    { name = "discodj-simulation-setup", extras = ["comparions", "healpix", "tools"], marker = "extra == 'analysis'" },
+    { name = "discodj-simulation-setup", extras = ["comparions", "cuda-tree"], marker = "extra == 'analysis'" },
     { name = "discoeb", marker = "extra == 'discoeb'", git = "https://github.com/ohahn/DISCO-EB.git" },
     { name = "h5py", specifier = ">=3.14.0" },
     { name = "hdf5plugin", specifier = ">=6.0.0" },
-    { name = "healpy", marker = "extra == 'healpix'", specifier = ">=1.18.1" },
-    { name = "hfof", marker = "extra == 'analysis'", git = "https://github.com/pec27/hfof.git" },
+    { name = "healpy", specifier = ">=1.18.1" },
     { name = "ipykernel", marker = "extra == 'notebook'", specifier = ">=7.2.0" },
     { name = "ipympl", marker = "extra == 'notebook'", specifier = ">=0.10.0" },
     { name = "jax", specifier = ">=0.10.2" },
@@ -1377,15 +1406,13 @@ requires-dist = [
     { name = "jax-array-info", git = "https://github.com/Findus23/jax-array-info.git" },
     { name = "jax-cosmo", marker = "extra == 'discoeb'", git = "https://github.com/christopherlovell/jax_cosmo.git" },
     { name = "jax-ffi-gen", marker = "extra == 'dev'", git = "https://github.com/jstuecker/jax_ffi_gen.git" },
-    { name = "jax-healpy", marker = "extra == 'healpix'", specifier = ">=0.8.2" },
+    { name = "jax-healpy", specifier = ">=0.8.2" },
     { name = "jaxopt", marker = "extra == 'inference-optimization'", specifier = ">=0.8.5" },
     { name = "jaxtyping", specifier = ">=0.3.3" },
     { name = "jztree", marker = "extra == 'cuda-tree'", git = "https://github.com/jstuecker/jztree.git" },
     { name = "matplotlib", specifier = ">=3.10.3" },
     { name = "mpi4py", specifier = ">=4.1.0" },
-    { name = "mplcursors", marker = "extra == 'analysis'", specifier = ">=0.7.1" },
     { name = "nanobind", specifier = ">=3.1.0" },
-    { name = "nanobind", marker = "extra == 'cuda-tree'", specifier = ">=3.1.0" },
     { name = "numpy", specifier = ">=2.3.1" },
     { name = "nvidia-cublas", marker = "extra == 'cuda-13-only'" },
     { name = "nvidia-cuda-cccl", marker = "extra == 'gpu-cuda13'", specifier = ">=13.1" },
@@ -1415,11 +1442,9 @@ requires-dist = [
     { name = "optax", marker = "extra == 'inference-optimization'", specifier = ">=0.2.5" },
     { name = "optimistix", marker = "extra == 'discoeb'" },
     { name = "pillow", marker = "extra == 'personal'", specifier = ">=11.3.0" },
-    { name = "pylians", marker = "extra == 'analysis'", git = "https://github.com/franciscovillaescusa/Pylians3.git" },
     { name = "pyqt6", marker = "extra == 'pyqt'", specifier = ">=6.9.1" },
     { name = "pyright", marker = "extra == 'personal'", specifier = ">=1.1.408" },
     { name = "pytest", specifier = ">=9.0.2" },
-    { name = "pytest", marker = "extra == 'personal'", specifier = ">=9.0.2" },
     { name = "pytest-html", marker = "extra == 'auto-docs'", specifier = ">=4.2.0" },
     { name = "pytest-jax-bench", extras = ["plot"], git = "https://github.com/jstuecker/pytest-jax-bench.git" },
     { name = "pytest-regressions", specifier = ">=2.9.1" },
@@ -1427,19 +1452,14 @@ requires-dist = [
     { name = "ruff", marker = "extra == 'analysis'", specifier = ">=0.16.0" },
     { name = "ruff", marker = "extra == 'personal'", specifier = ">=0.14.13" },
     { name = "scikit-build-core", specifier = ">=0.12.1" },
-    { name = "scikit-build-core", marker = "extra == 'cuda-tree'", specifier = ">=0.12.1" },
     { name = "scipy", specifier = ">=1.16.0" },
     { name = "scipy-stubs", marker = "extra == 'analysis'", specifier = ">=1.17.1.5" },
-    { name = "setproctitle", marker = "extra == 'analysis'", specifier = ">=1.3.7" },
     { name = "setuptools-scm", specifier = ">=10.0.4" },
-    { name = "setuptools-scm", marker = "extra == 'cuda-tree'", specifier = ">=10.0.4" },
     { name = "standalone-scatter-gather", marker = "extra == 'tools'", directory = "standalone_scatter_gather" },
     { name = "tqdm", specifier = ">=4.67.1" },
-    { name = "tyro", marker = "extra == 'analysis'", specifier = ">=1.0.16" },
     { name = "ufalcon", marker = "extra == 'ufalcon'", git = "https://cosmo-gitlab.phys.ethz.ch/cosmo_public/ufalcon-published.git?branch=jax" },
-    { name = "zstandard", marker = "extra == 'analysis'", specifier = ">=0.25.0" },
 ]
-provides-extras = ["pyqt", "gpu-cuda12", "gpu-cuda12-local", "gpu-cuda13", "cuda13-static-analysis", "gpu-cuda13-local", "personal", "pyvista", "cuda-13-only", "cuda-tree", "inference-optimization", "docs", "discoeb", "healpix", "notebook", "auto-docs", "tools", "comparions", "ufalcon", "analysis", "dev"]
+provides-extras = ["pyqt", "gpu-cuda12", "gpu-cuda12-local", "gpu-cuda13", "cuda13-static-analysis", "gpu-cuda13-local", "personal", "pyvista", "cuda-13-only", "cuda-tree", "inference-optimization", "docs", "discoeb", "notebook", "auto-docs", "tools", "comparions", "ufalcon", "analysis", "dev"]
 
 [[package]]
 name = "discoeb"
@@ -1471,15 +1491,6 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/ae/b6/03bb70946330e88ffec97aefd3ea75ba575cb2e762061e0e62a213befee8/docutils-0.22.4.tar.gz", hash = "sha256:4db53b1fde9abecbb74d91230d32ab626d94f6badfc575d6db9194a49df29968", size = 2291750, upload-time = "2025-12-18T19:00:26.443Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/02/10/5da547df7a391dcde17f59520a231527b8571e6f46fc8efb02ccb370ab12/docutils-0.22.4-py3-none-any.whl", hash = "sha256:d0013f540772d1420576855455d050a2180186c91c15779301ac2ccb3eeb68de", size = 633196, upload-time = "2025-12-18T19:00:18.077Z" },
-]
-
-[[package]]
-name = "einops"
-version = "0.8.2"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/2c/77/850bef8d72ffb9219f0b1aac23fbc1bf7d038ee6ea666f331fa273031aa2/einops-0.8.2.tar.gz", hash = "sha256:609da665570e5e265e27283aab09e7f279ade90c4f01bcfca111f3d3e13f2827", size = 56261, upload-time = "2026-01-26T04:13:17.638Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/2a/09/f8d8f8f31e4483c10a906437b4ce31bdf3d6d417b73fe33f1a8b59e34228/einops-0.8.2-py3-none-any.whl", hash = "sha256:54058201ac7087911181bfec4af6091bb59380360f069276601256a76af08193", size = 65638, upload-time = "2026-01-26T04:13:18.546Z" },
 ]
 
 [[package]]
