@@ -1307,9 +1307,6 @@ cuda-13-only = [
     { name = "nvidia-nvshmem-cu13" },
     { name = "nvidia-nvvm" },
 ]
-cuda-tree = [
-    { name = "jztree" },
-]
 cuda13-static-analysis = [
     { name = "nvidia-cuda-cuobjdump" },
     { name = "nvidia-cuda-nvdisasm" },
@@ -1352,6 +1349,12 @@ inference-optimization = [
     { name = "jaxopt" },
     { name = "optax" },
 ]
+jzfmm = [
+    { name = "jzfmm" },
+]
+jztree = [
+    { name = "jztree" },
+]
 notebook = [
     { name = "ipykernel" },
     { name = "ipympl" },
@@ -1391,7 +1394,7 @@ requires-dist = [
     { name = "discodj", editable = "../" },
     { name = "discodj", extras = ["dev"], marker = "extra == 'docs'", editable = "../" },
     { name = "discodj-analysis", marker = "extra == 'analysis'", editable = "../analysis" },
-    { name = "discodj-simulation-setup", extras = ["comparions", "cuda-tree"], marker = "extra == 'analysis'" },
+    { name = "discodj-simulation-setup", extras = ["comparions", "jztree"], marker = "extra == 'analysis'" },
     { name = "discoeb", marker = "extra == 'discoeb'", git = "https://github.com/ohahn/DISCO-EB.git" },
     { name = "h5py", specifier = ">=3.14.0" },
     { name = "hdf5plugin", specifier = ">=6.0.0" },
@@ -1409,7 +1412,8 @@ requires-dist = [
     { name = "jax-healpy", specifier = ">=0.8.2" },
     { name = "jaxopt", marker = "extra == 'inference-optimization'", specifier = ">=0.8.5" },
     { name = "jaxtyping", specifier = ">=0.3.3" },
-    { name = "jztree", marker = "extra == 'cuda-tree'", git = "https://github.com/jstuecker/jztree.git" },
+    { name = "jzfmm", marker = "extra == 'jzfmm'", git = "https://github.com/jstuecker/jzfmm.git" },
+    { name = "jztree", marker = "extra == 'jztree'", git = "https://github.com/jstuecker/jztree.git" },
     { name = "matplotlib", specifier = ">=3.10.3" },
     { name = "mpi4py", specifier = ">=4.1.0" },
     { name = "nanobind", specifier = ">=3.1.0" },
@@ -1459,7 +1463,7 @@ requires-dist = [
     { name = "tqdm", specifier = ">=4.67.1" },
     { name = "ufalcon", marker = "extra == 'ufalcon'", git = "https://cosmo-gitlab.phys.ethz.ch/cosmo_public/ufalcon-published.git?branch=jax" },
 ]
-provides-extras = ["pyqt", "gpu-cuda12", "gpu-cuda12-local", "gpu-cuda13", "cuda13-static-analysis", "gpu-cuda13-local", "personal", "pyvista", "cuda-13-only", "cuda-tree", "inference-optimization", "docs", "discoeb", "notebook", "auto-docs", "tools", "comparions", "ufalcon", "analysis", "dev"]
+provides-extras = ["pyqt", "gpu-cuda12", "gpu-cuda12-local", "gpu-cuda13", "cuda13-static-analysis", "gpu-cuda13-local", "personal", "pyvista", "cuda-13-only", "jztree", "jzfmm", "inference-optimization", "docs", "discoeb", "notebook", "auto-docs", "tools", "comparions", "ufalcon", "analysis", "dev"]
 
 [[package]]
 name = "discoeb"
@@ -2401,6 +2405,16 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/79/7f/5d2cc9618eca61dbc2d76628da3622a311702abd6b15c824bbf2b53e0db6/jupytext-1.19.6.tar.gz", hash = "sha256:ba1d143bb3751e054d3164376b148ee8fa74e1a860fc9411e1da93ff588b8a17", size = 4603767, upload-time = "2026-10-04T21:00:31.103Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/70/c3/c4eff5bdbe79b688dda8f06f2b66dbcf9a483cf660e5ced0b2dd5c21623d/jupytext-1.19.6-py3-none-any.whl", hash = "sha256:eb725d66841f1a91707bdcf4703b194a53151a060ecb3fd31d78139cc9ec090a", size = 230809, upload-time = "2026-10-04T21:00:29.143Z" },
+]
+
+[[package]]
+name = "jzfmm"
+version = "1.1.0"
+source = { git = "https://github.com/jstuecker/jzfmm.git#130a18a72256a21065f6e0deba334a8ed88ab529" }
+dependencies = [
+    { name = "jax" },
+    { name = "jztree" },
+    { name = "numpy" },
 ]
 
 [[package]]

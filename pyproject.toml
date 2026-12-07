@@ -89,8 +89,12 @@ cuda_13_only = [
     "nvidia-cuda-sanitizer-api"
 ]
 
-cuda_tree = [
+jztree = [
     "jztree",
+]
+
+jzfmm = [
+    "jzfmm"
 ]
 
 inference_optimization=[
@@ -130,7 +134,7 @@ ufalcon = [
 ]
 # the pkdgrav comparison analysis (simulation_data/analysis), which runs in this venv
 analysis = [
-    "discodj_simulation_setup[comparions,cuda_tree]",
+    "discodj_simulation_setup[comparions,jztree]",
     "discodj-analysis",
     "ruff>=0.16.0",
     "scipy-stubs>=1.17.1.5",
@@ -150,6 +154,7 @@ jax-array-info = { git = "https://github.com/Findus23/jax-array-info.git" }
 discodj = { path = "../", editable = true }
 discodj-analysis = { path = "../analysis", editable = true }  # symlink to simulation_data/analysis
 jztree = { git = "https://github.com/jstuecker/jztree.git"}
+jzfmm = { git = "https://github.com/jstuecker/jzfmm.git"}
 pytest-jax-bench = { git = "https://github.com/jstuecker/pytest-jax-bench.git" }
 jax-ffi-gen = { git = "https://github.com/jstuecker/jax_ffi_gen.git" }
 discoeb = { git = "https://github.com/ohahn/DISCO-EB.git" }
