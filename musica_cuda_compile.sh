@@ -38,4 +38,4 @@ cd own/
 
 export UV_PROJECT_ENVIRONMENT="$VIRTUAL_ENV";
 
-uv sync --extra gpu_cuda13 --extra cuda_tree --extra analysis -vv --frozen
+uv sync --extra gpu_cuda13 --extra jztree --extra jzfmm --extra analysis -vv --frozen

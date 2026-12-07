@@ -144,7 +144,7 @@ dev = [
 ]
 
 [tool.uv]
-no-build-isolation-package = ["jztree", "discodj", "standalone-scatter-gather"]
+no-build-isolation-package = ["jztree", "jzfmm", "discodj", "standalone-scatter-gather"]
 reinstall-package = ["discodj", "discodj-analysis"]
 # Keep native build artifacts for incremental editable reinstalls, separately per Python/platform.
 config-settings-package = { discodj = { build-dir = "build/{wheel_tag}" }, standalone-scatter-gather = { build-dir = "build/{wheel_tag}" } }
