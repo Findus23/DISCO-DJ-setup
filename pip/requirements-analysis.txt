@@ -131,7 +131,7 @@ jinja2==3.1.6
     # via sphinx
 jmespath==1.1.0
     # via asdf
-jztree @ git+https://github.com/jstuecker/jztree.git@83f0316cfbfed3b5943bb9f16585442169e5fae2
+jztree @ git+https://github.com/jstuecker/jztree.git@07e73730c981dcb4e8ba7e8198b96e2e3d0309a5
     # via discodj-simulation-setup
 kiwisolver==1.5.1
     # via matplotlib

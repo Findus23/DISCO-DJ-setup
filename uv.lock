@@ -1162,11 +1162,11 @@ requires-dist = [
     { name = "jax-cosmo", marker = "extra == 'all'", git = "https://github.com/christopherlovell/jax_cosmo.git" },
     { name = "jax-healpy", marker = "extra == 'all'", specifier = ">=0.7" },
     { name = "jupytext", marker = "extra == 'dev'" },
-    { name = "jztree", marker = "extra == 'all'", specifier = ">=1.1.0" },
-    { name = "jztree", extras = ["cuda12"], marker = "extra == 'all-cuda12'", specifier = ">=1.1.0" },
-    { name = "jztree", extras = ["cuda12"], marker = "extra == 'dev-cuda12'", specifier = ">=1.1.0" },
-    { name = "jztree", extras = ["cuda13"], marker = "extra == 'all-cuda13'", specifier = ">=1.1.0" },
-    { name = "jztree", extras = ["cuda13"], marker = "extra == 'dev-cuda13'", specifier = ">=1.1.0" },
+    { name = "jztree", marker = "extra == 'all'", specifier = ">=1.2.1" },
+    { name = "jztree", extras = ["cuda12"], marker = "extra == 'all-cuda12'", specifier = ">=1.2.1" },
+    { name = "jztree", extras = ["cuda12"], marker = "extra == 'dev-cuda12'", specifier = ">=1.2.1" },
+    { name = "jztree", extras = ["cuda13"], marker = "extra == 'all-cuda13'", specifier = ">=1.2.1" },
+    { name = "jztree", extras = ["cuda13"], marker = "extra == 'dev-cuda13'", specifier = ">=1.2.1" },
     { name = "matplotlib", marker = "extra == 'all'", specifier = ">=3.10" },
     { name = "mpi4py", marker = "extra == 'all'", specifier = ">=4.1" },
     { name = "myst-nb", marker = "extra == 'dev'" },
@@ -2405,8 +2405,8 @@ wheels = [
 
 [[package]]
 name = "jztree"
-version = "1.2.0"
-source = { git = "https://github.com/jstuecker/jztree.git#83f0316cfbfed3b5943bb9f16585442169e5fae2" }
+version = "1.2.1"
+source = { git = "https://github.com/jstuecker/jztree.git#07e73730c981dcb4e8ba7e8198b96e2e3d0309a5" }
 dependencies = [
     { name = "jax" },
     { name = "numpy" },
