@@ -145,16 +145,22 @@ dev = [
 
 [tool.uv]
 no-build-isolation-package = ["jztree", "jzfmm", "discodj", "standalone-scatter-gather"]
-reinstall-package = ["discodj", "discodj-analysis"]
+reinstall-package = ["discodj", "discodj-analysis", "jzfmm"]
+
+[tool.uv.config-settings-package]
 # Keep native build artifacts for incremental editable reinstalls, separately per Python/platform.
-config-settings-package = { discodj = { build-dir = "build/{wheel_tag}" }, standalone-scatter-gather = { build-dir = "build/{wheel_tag}" } }
+discodj = { build-dir = "build/{wheel_tag}" }
+standalone-scatter-gather = { build-dir = "build/{wheel_tag}" }
+# jzfmm: compile only FMM order 5 (DISCO's default p); the full 1-7 build takes very long.
+jzfmm = { build-dir = "build/{wheel_tag}", "cmake.define.JZFMM_ORDERS" = "5" }
 
 [tool.uv.sources]
 jax-array-info = { git = "https://github.com/Findus23/jax-array-info.git" }
 discodj = { path = "../", editable = true }
 discodj-analysis = { path = "../analysis", editable = true }  # symlink to simulation_data/analysis
 jztree = { git = "https://github.com/jstuecker/jztree.git"}
-jzfmm = { git = "https://github.com/jstuecker/jzfmm.git"}
+# jzfmm = { git = "https://github.com/jstuecker/jzfmm.git"}
+jzfmm = { path = "./jzfmm-private", editable = true }  # local clone, branch new_opening_again
 pytest-jax-bench = { git = "https://github.com/jstuecker/pytest-jax-bench.git" }
 jax-ffi-gen = { git = "https://github.com/jstuecker/jax_ffi_gen.git" }
 discoeb = { git = "https://github.com/ohahn/DISCO-EB.git" }

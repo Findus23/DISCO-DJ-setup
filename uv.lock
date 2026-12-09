@@ -1162,6 +1162,7 @@ requires-dist = [
     { name = "jax-cosmo", marker = "extra == 'all'", git = "https://github.com/christopherlovell/jax_cosmo.git" },
     { name = "jax-healpy", marker = "extra == 'all'", specifier = ">=0.7" },
     { name = "jupytext", marker = "extra == 'dev'" },
+    { name = "jzfmm", marker = "extra == 'fmm'", git = "https://github.com/jstuecker/jzfmm-private.git?rev=345f64be2ad2762500397c5c0d5cfbd04b6d3254" },
     { name = "jztree", marker = "extra == 'all'", specifier = ">=1.2.1" },
     { name = "jztree", extras = ["cuda12"], marker = "extra == 'all-cuda12'", specifier = ">=1.2.1" },
     { name = "jztree", extras = ["cuda12"], marker = "extra == 'dev-cuda12'", specifier = ">=1.2.1" },
@@ -1195,7 +1196,7 @@ requires-dist = [
     { name = "tqdm", marker = "extra == 'dev'" },
     { name = "tyro", specifier = ">=1.0.16" },
 ]
-provides-extras = ["all", "all-cuda12", "all-cuda13", "dev", "dev-cuda12", "dev-cuda13"]
+provides-extras = ["fmm", "all", "all-cuda12", "all-cuda13", "dev", "dev-cuda12", "dev-cuda13"]
 
 [[package]]
 name = "discodj-analysis"
@@ -1412,7 +1413,7 @@ requires-dist = [
     { name = "jax-healpy", specifier = ">=0.8.2" },
     { name = "jaxopt", marker = "extra == 'inference-optimization'", specifier = ">=0.8.5" },
     { name = "jaxtyping", specifier = ">=0.3.3" },
-    { name = "jzfmm", marker = "extra == 'jzfmm'", git = "https://github.com/jstuecker/jzfmm.git" },
+    { name = "jzfmm", marker = "extra == 'jzfmm'", editable = "jzfmm-private" },
     { name = "jztree", marker = "extra == 'jztree'", git = "https://github.com/jstuecker/jztree.git" },
     { name = "matplotlib", specifier = ">=3.10.3" },
     { name = "mpi4py", specifier = ">=4.1.0" },
@@ -2410,12 +2411,36 @@ wheels = [
 [[package]]
 name = "jzfmm"
 version = "1.1.0"
-source = { git = "https://github.com/jstuecker/jzfmm.git#130a18a72256a21065f6e0deba334a8ed88ab529" }
+source = { editable = "jzfmm-private" }
 dependencies = [
     { name = "jax" },
     { name = "jztree" },
     { name = "numpy" },
 ]
+
+[package.metadata]
+requires-dist = [
+    { name = "astro-aegis", marker = "extra == 'dev'", git = "https://github.com/jstuecker/aegis.git?rev=79f5e9b1fba8c9147158e6d01898426289454481" },
+    { name = "cmake", marker = "extra == 'build'", specifier = ">=3.24" },
+    { name = "ipykernel", marker = "extra == 'dev'", specifier = ">=6.30.1" },
+    { name = "jax", specifier = ">=0.8.0" },
+    { name = "jax", extras = ["cuda13"], marker = "extra == 'cuda13'", specifier = ">=0.8.0" },
+    { name = "jax-ffi-gen", marker = "extra == 'dev'", git = "https://github.com/jstuecker/jax_ffi_gen.git?rev=82f17a5000b3e5e5549da124334abbe72976f5c6" },
+    { name = "jztree", specifier = ">=1.2.0" },
+    { name = "jztree", extras = ["cuda13"], marker = "extra == 'cuda13'", specifier = ">=1.2.0" },
+    { name = "matplotlib", marker = "extra == 'dev'", specifier = ">=3.10.6" },
+    { name = "myst-parser", marker = "extra == 'dev'" },
+    { name = "nanobind", marker = "extra == 'build'", specifier = ">=2.9.2" },
+    { name = "numpy", specifier = ">=2.2.6" },
+    { name = "nvidia-cuda-cccl", marker = "extra == 'cuda13'", specifier = ">=13.0.0" },
+    { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.4.2" },
+    { name = "pytest-jax-bench", marker = "extra == 'dev'", specifier = ">=0.5.1" },
+    { name = "scikit-build-core", marker = "extra == 'build'", specifier = ">=0.11" },
+    { name = "sphinx", marker = "extra == 'dev'" },
+    { name = "sphinx-paramlinks", marker = "extra == 'dev'" },
+    { name = "sphinx-rtd-theme", marker = "extra == 'dev'" },
+]
+provides-extras = ["cuda13", "dev", "build"]
 
 [[package]]
 name = "jztree"
