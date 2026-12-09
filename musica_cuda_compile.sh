@@ -25,7 +25,7 @@ which python
 # export LD_LIBRARY_PATH=$LIBRARY_PATH
 
 export CMAKE_BUILD_PARALLEL_LEVEL=20
-export CUDAARCHS=90
+export CUDAARCHS="90;100"
 
 source /data/fs201207/lw45555/venv/discodj-refactor/bin/activate
 which python
