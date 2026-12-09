@@ -160,7 +160,7 @@ jax-array-info = { git = "https://github.com/Findus23/jax-array-info.git" }
 discodj = { path = "../", editable = true }
 discodj-analysis = { path = "../analysis", editable = true }  # symlink to simulation_data/analysis
 # jztree = { git = "https://github.com/jstuecker/jztree.git"}
-jztree = { path = "./jz-tree", editable = true }
+jztree = { path = "./jztree", editable = true }
 # jzfmm = { git = "https://github.com/jstuecker/jzfmm.git"}
 jzfmm = { path = "./jzfmm-private", editable = true }
 pytest-jax-bench = { git = "https://github.com/jstuecker/pytest-jax-bench.git" }

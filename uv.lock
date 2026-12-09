@@ -1414,7 +1414,7 @@ requires-dist = [
     { name = "jaxopt", marker = "extra == 'inference-optimization'", specifier = ">=0.8.5" },
     { name = "jaxtyping", specifier = ">=0.3.3" },
     { name = "jzfmm", marker = "extra == 'jzfmm'", editable = "jzfmm-private" },
-    { name = "jztree", marker = "extra == 'jztree'", editable = "jz-tree" },
+    { name = "jztree", marker = "extra == 'jztree'", editable = "jztree" },
     { name = "matplotlib", specifier = ">=3.10.3" },
     { name = "mpi4py", specifier = ">=4.1.0" },
     { name = "nanobind", specifier = ">=3.1.0" },
@@ -2444,7 +2444,7 @@ provides-extras = ["cuda13", "dev", "build"]
 
 [[package]]
 name = "jztree"
-source = { editable = "jz-tree" }
+source = { editable = "jztree" }
 dependencies = [
     { name = "jax" },
     { name = "numpy" },
