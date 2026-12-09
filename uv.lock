@@ -1414,7 +1414,7 @@ requires-dist = [
     { name = "jaxopt", marker = "extra == 'inference-optimization'", specifier = ">=0.8.5" },
     { name = "jaxtyping", specifier = ">=0.3.3" },
     { name = "jzfmm", marker = "extra == 'jzfmm'", editable = "jzfmm-private" },
-    { name = "jztree", marker = "extra == 'jztree'", git = "https://github.com/jstuecker/jztree.git" },
+    { name = "jztree", marker = "extra == 'jztree'", editable = "jz-tree" },
     { name = "matplotlib", specifier = ">=3.10.3" },
     { name = "mpi4py", specifier = ">=4.1.0" },
     { name = "nanobind", specifier = ">=3.1.0" },
@@ -2444,12 +2444,32 @@ provides-extras = ["cuda13", "dev", "build"]
 
 [[package]]
 name = "jztree"
-version = "1.2.1"
-source = { git = "https://github.com/jstuecker/jztree.git#07e73730c981dcb4e8ba7e8198b96e2e3d0309a5" }
+source = { editable = "jz-tree" }
 dependencies = [
     { name = "jax" },
     { name = "numpy" },
 ]
+
+[package.metadata]
+requires-dist = [
+    { name = "auditwheel", marker = "extra == 'dev'" },
+    { name = "ipykernel", marker = "extra == 'dev'", specifier = ">=6.30.1" },
+    { name = "jax", specifier = ">=0.8.0" },
+    { name = "jax", extras = ["cuda13"], marker = "extra == 'cuda13'" },
+    { name = "jax-ffi-gen", marker = "extra == 'dev'", specifier = ">=0.7.0" },
+    { name = "matplotlib", marker = "extra == 'dev'", specifier = ">=3.10.6" },
+    { name = "myst-parser", marker = "extra == 'dev'" },
+    { name = "numpy", specifier = ">=2.2.6" },
+    { name = "nvidia-cuda-cccl", marker = "extra == 'cuda13'", specifier = ">=13.0.0" },
+    { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.4.2" },
+    { name = "pytest-jax-bench", marker = "extra == 'dev'", specifier = ">=0.5.1" },
+    { name = "scikit-learn", marker = "extra == 'dev'" },
+    { name = "scipy", marker = "extra == 'dev'" },
+    { name = "sphinx", marker = "extra == 'dev'" },
+    { name = "sphinx-paramlinks", marker = "extra == 'dev'" },
+    { name = "sphinx-rtd-theme", marker = "extra == 'dev'" },
+]
+provides-extras = ["cuda13", "dev"]
 
 [[package]]
 name = "kiwisolver"

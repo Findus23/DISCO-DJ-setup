@@ -153,14 +153,16 @@ discodj = { build-dir = "build/{wheel_tag}" }
 standalone-scatter-gather = { build-dir = "build/{wheel_tag}" }
 # jzfmm: compile only FMM order 5 (DISCO's default p); the full 1-7 build takes very long.
 jzfmm = { build-dir = "build/{wheel_tag}", "cmake.define.JZFMM_ORDERS" = "5" }
+jztree = { build-dir = "build/{wheel_tag}" }
 
 [tool.uv.sources]
 jax-array-info = { git = "https://github.com/Findus23/jax-array-info.git" }
 discodj = { path = "../", editable = true }
 discodj-analysis = { path = "../analysis", editable = true }  # symlink to simulation_data/analysis
-jztree = { git = "https://github.com/jstuecker/jztree.git"}
+# jztree = { git = "https://github.com/jstuecker/jztree.git"}
+jztree = { path = "./jz-tree", editable = true }
 # jzfmm = { git = "https://github.com/jstuecker/jzfmm.git"}
-jzfmm = { path = "./jzfmm-private", editable = true }  # local clone, branch new_opening_again
+jzfmm = { path = "./jzfmm-private", editable = true }
 pytest-jax-bench = { git = "https://github.com/jstuecker/pytest-jax-bench.git" }
 jax-ffi-gen = { git = "https://github.com/jstuecker/jax_ffi_gen.git" }
 discoeb = { git = "https://github.com/ohahn/DISCO-EB.git" }
