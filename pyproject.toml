@@ -151,8 +151,7 @@ reinstall-package = ["discodj", "discodj-analysis", "jzfmm", "jztree"]
 # Keep native build artifacts for incremental editable reinstalls, separately per Python/platform.
 discodj = { build-dir = "build/{wheel_tag}" }
 standalone-scatter-gather = { build-dir = "build/{wheel_tag}" }
-# jzfmm: compile only FMM order 5 (DISCO's default p); the full 1-7 build takes very long.
-jzfmm = { build-dir = "build/{wheel_tag}", "cmake.define.JZFMM_ORDERS" = "5", "cmake.define.CMAKE_CUDA_FLAGS" = "--generate-line-info --source-in-ptx" }
+jzfmm = { build-dir = "build/{wheel_tag}", "cmake.define.JZFMM_ORDERS" = "5,6,7", "cmake.define.CMAKE_CUDA_FLAGS" = "--generate-line-info --source-in-ptx" }
 jztree = { build-dir = "build/{wheel_tag}", "cmake.define.CMAKE_CUDA_FLAGS" = "--generate-line-info --source-in-ptx" }
 
 [tool.uv.sources]
