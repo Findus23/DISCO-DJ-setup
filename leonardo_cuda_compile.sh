@@ -29,7 +29,7 @@ pip install -r pip/requirements-leonardo.txt
 # 2. Local compiled packages, once each, without build isolation and with uv's config-settings-package.
 BUILD_DIR='build-dir=build/{wheel_tag}'
 pip install --no-deps --no-build-isolation -vv -C "$BUILD_DIR" -e ./jztree
-pip install --no-deps --no-build-isolation -vv -C "$BUILD_DIR" -C cmake.define.JZFMM_ORDERS=5 -e ./jzfmm-private
+pip install --no-deps --no-build-isolation -vv -C "$BUILD_DIR" -C cmake.define.JZFMM_ORDERS="5;6;7" -e ./jzfmm-private
 pip install --no-deps --no-build-isolation -vv -C "$BUILD_DIR" -e ..
 
 # 3. discodj-analysis
